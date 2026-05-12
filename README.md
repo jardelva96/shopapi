@@ -204,5 +204,5 @@ usado livremente para fins educacionais e comerciais.
 ## 👤 Autor
 
 **Jardel Vieira Alves**
-📧 jardelmgdata@gmail.com
-🐙 GitHub: [github.com/jardel-alves](https://github.com/jardel-alves)
+📧 jardel.va96@gmail.com
+🐙 GitHub: [github.com/jardelva96](https://github.com/jardelva96)

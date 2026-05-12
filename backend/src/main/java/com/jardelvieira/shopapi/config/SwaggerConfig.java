@@ -31,6 +31,6 @@ public class SwaggerConfig {
                         .version("v1.0.0")
                         .contact(new Contact()
                                 .name("Jardel Vieira Alves")
-                                .email("jardelmgdata@gmail.com")));
+                                .email("jardel.va96@gmail.com")));
     }
 }
