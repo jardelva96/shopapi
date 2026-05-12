@@ -1,0 +1,32 @@
+# ====================================================================
+# docker-compose.yml — atalho para subir PostgreSQL em segundos
+#
+# Uso:
+#   docker compose up -d         # sobe em background
+#   docker compose down          # para os containers
+#   docker compose down -v       # para E apaga o volume (zera os dados)
+#
+# O backend Spring Boot ficará apontando para localhost:5432.
+# Não é preciso instalar Postgres na máquina.
+# ====================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shopapi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopapi-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shopapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shopapi-pgdata:
