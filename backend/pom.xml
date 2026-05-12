@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  pom.xml  -  Project Object Model do Maven                       ║
+    ║                                                                  ║
+    ║  Este arquivo descreve para o Maven:                             ║
+    ║   - Quem é o projeto (groupId, artifactId, versão)               ║
+    ║   - Qual versão do Java e do Spring Boot usar                    ║
+    ║   - Quais BIBLIOTECAS (dependências) baixar                      ║
+    ║   - Como compilar / empacotar a aplicação                        ║
+    ║                                                                  ║
+    ║  Toda vez que você abre o projeto, o Maven lê este arquivo       ║
+    ║  e baixa as dependências para a pasta .m2 (cache local).         ║
+    ╚══════════════════════════════════════════════════════════════════╝
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Parent: herda configurações prontas do Spring Boot.
+        Isso elimina a necessidade de declarar versões de cada lib.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Identificação do nosso projeto -->
+    <groupId>com.jardelvieira</groupId>
+    <artifactId>shopapi</artifactId>
+    <version>1.0.0</version>
+    <name>shopapi</name>
+    <description>API REST de E-commerce - Projeto didatico do livro Java com Spring Boot</description>
+
+    <properties>
+        <!-- Java 21 LTS - versão exigida pelo livro -->
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <!-- ══════════ DEPENDÊNCIAS PRINCIPAIS (RUNTIME) ══════════ -->
+
+        <!--
+            Spring Web: cria endpoints REST (@RestController, @GetMapping, etc.)
+            Sobe um servidor Tomcat embutido na porta 8080.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Spring Data JPA: ORM (Object-Relational Mapping).
+            Permite manipular o banco como se fossem objetos Java.
+            Inclui Hibernate por baixo.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            Bean Validation: anotações @NotBlank, @NotNull, @Email, @Size...
+            Valida automaticamente os dados que chegam nos DTOs.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            Driver JDBC do PostgreSQL.
+            Sem ele o Spring não sabe "falar" com o Postgres.
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            Flyway: versionamento de banco de dados.
+            Lê os arquivos V1__.sql, V2__.sql... e executa em ordem.
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <!--
+            Lombok: gera getters, setters, construtores, builder, etc.
+            via anotações (@Data, @Builder, @RequiredArgsConstructor).
+            Reduz drasticamente o código repetitivo (boilerplate).
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            DevTools: hot reload em desenvolvimento.
+            Ao salvar um arquivo .java, o Spring reinicia sozinho.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Springdoc OpenAPI: gera documentação Swagger automática.
+            Acesse: http://localhost:8080/swagger-ui.html
+        -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.6.0</version>
+        </dependency>
+
+        <!-- ══════════ DEPENDÊNCIAS DE TESTE ══════════ -->
+
+        <!--
+            Starter de testes do Spring Boot.
+            Inclui JUnit 5, Mockito, AssertJ, TestRestTemplate, etc.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            H2: banco em memória, usado APENAS nos testes.
+            Evita depender do PostgreSQL real durante "mvn test".
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Plugin que empacota tudo num único .jar executável.
+                Permite rodar com: java -jar shopapi-1.0.0.jar
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
